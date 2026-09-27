@@ -81,8 +81,8 @@
   //    One column per series. Column order doesn't matter — the code matches on
   //    the header text: a program word plus (optionally) a day of the week, e.g.
   //      "Fertility - Wednesday"
-  //      "Pregnancy - Thursday"    "Pregnancy - Saturday"
-  //      "Postpartum - Tuesday"    "Wellness - Thursday"
+  //      "Pregnancy - Thursday"    "Postpartum - Saturday"
+  //      "Wellness - Thursday"
   //      "Menopause - Saturday"    "Support Group"
   //    Program words the code understands: Fertility, Pregnancy (or Birth),
   //    Postpartum, Wellness, Menopause, Support (the free support group).
@@ -95,7 +95,7 @@
   // 3) Series that are not currently offered. Any sheet column for these is ignored,
   //    so a leftover column can't bring a retired group back onto the page.
   //    Format: program-day, e.g. "fertility-sat". Remove an entry to re-enable it.
-  window.HIDDEN_SERIES = ["fertility-sat"];
+  window.HIDDEN_SERIES = ["fertility-sat", "pregnancy-sat"];
 </script>
 
 <style>
@@ -670,8 +670,8 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             </div>
           </div>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/bJeeVf3So4kvdiYgkibfO00" target="_blank" rel="noopener">Reserve &amp; Pay Online</a>
-          <p class="card-alt-contact">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+          <a class="btn btn-clay" href="https://buy.stripe.com/bJeeVf3So4kvdiYgkibfO00" target="_blank" rel="noopener">Pay Online</a>
+          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
 
         <!-- Fertility: private coaching -->
@@ -695,8 +695,8 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <p class="card-outro">The focus of each session can evolve as your needs and circumstances change.</p>
           <p class="card-note">Facilitated by a Certified Hypnotherapist &amp; Fertility Coach.</p>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/aFaaEZdsY04f2Ek4BAbfO01" target="_blank" rel="noopener">Book &amp; Pay Online</a>
-          <p class="card-alt-contact">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+          <a class="btn btn-clay" href="https://buy.stripe.com/aFaaEZdsY04f2Ek4BAbfO01" target="_blank" rel="noopener">Pay Online</a>
+          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
       </div>
 
@@ -711,8 +711,9 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <p>Include your partner in all three private sessions so you can learn, practice, and feel supported together. This option includes everything offered in our Private Fertility Coaching + Guided Hypnosis program, personalized coaching and education, customized guided hypnosis, a guided fertility journal, at-home practices, and supportive resources, with your partner participating alongside you.</p>
           <p>Together, we explore ways to communicate your needs, understand each other's experiences, and strengthen your connection. Both partners have space to develop their own tools for calm and confidence while learning how to support one another through decisions, appointments, waiting periods, and changes along the way.</p>
           <p class="cb-fine">Sessions are personalized to your shared goals and individual needs, whether your journey involves conception, fertility treatment, donor conception, surrogacy, or adoption.</p>
+          <p class="cb-fine">Pay online and Jacqui will be in touch to schedule your sessions.</p>
         </div>
-        <a class="btn btn-clay" href="https://buy.stripe.com/fZu00l88EbMX1AggkibfO0l" target="_blank" rel="noopener">Book &amp; Pay Online</a>
+        <a class="btn btn-clay" href="https://buy.stripe.com/fZu00l88EbMX1AggkibfO0l" target="_blank" rel="noopener">Pay Online</a>
       </div>
 
       <div class="info-grid">
@@ -797,27 +798,23 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <h4>Small-Group Pregnancy Relaxation Series</h4>
           <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
           <p class="price-note">Covers all 3 sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each · once a month for 3 months</div>
+          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Thursdays, 6 to 7pm · choose any 3 dates</div>
           <p class="card-desc">Three one-hour sessions offering guided practice, education, and connection with others navigating pregnancy.</p>
           <p class="card-note">Preparing For Your Birth is offered privately only, not in the small group.</p>
           <div class="dates" data-program="pregnancy">
-            <p class="dates-help">This series meets <strong>once a month for three months</strong>, same small group each time. Choose the Thursday or Saturday small group:</p>
+            <p class="dates-help"><strong>Choose any 3</strong> of the available dates below. Pay online and Jacqui will be in touch to schedule your sessions.</p>
             <div class="date-group">
               <div class="dlabel">Thursday small group · 6 to 7pm</div>
               <div class="date-grid" data-series="pregnancy-thu">
-                <span class="date-chip">Oct 8 · Nov 12 · Dec 17</span>
-              </div>
-            </div>
-            <div class="date-group">
-              <div class="dlabel">Saturday small group · 9:30 to 10:30am</div>
-              <div class="date-grid" data-series="pregnancy-sat">
-                <span class="date-chip">Oct 10 · Nov 14 · Dec 12</span>
+                <span class="date-chip">Oct 8 · 15 · 22</span>
+                <span class="date-chip">Nov 5 · 12 · 19</span>
+                <span class="date-chip">Dec 3 · 10 · 17</span>
               </div>
             </div>
           </div>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/7sY00l60w5oz0wc4BAbfO02" target="_blank" rel="noopener">Reserve &amp; Pay Online</a>
-          <p class="card-alt-contact">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+          <a class="btn btn-clay" href="https://buy.stripe.com/7sY00l60w5oz0wc4BAbfO02" target="_blank" rel="noopener">Pay Online</a>
+          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
 
         <!-- Setting: private -->
@@ -838,9 +835,9 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           </div>
           <p class="card-note">Facilitated by a Certified Hypnotherapist &amp; Childbirth Educator.</p>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/4gMcN774A3gr6UA3xwbfO0n" target="_blank" rel="noopener">Book Pregnancy Sessions</a>
-          <a class="btn btn-ghost" href="https://buy.stripe.com/8x26oJbkQ5ozdiYc42bfO0m" target="_blank" rel="noopener" style="margin-top:.6em">Book Birth Preparation</a>
-          <p class="card-alt-contact">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+          <a class="btn btn-clay" href="https://buy.stripe.com/4gMcN774A3gr6UA3xwbfO0n" target="_blank" rel="noopener">Pay Online · Pregnancy</a>
+          <a class="btn btn-ghost" href="https://buy.stripe.com/8x26oJbkQ5ozdiYc42bfO0m" target="_blank" rel="noopener" style="margin-top:.6em">Pay Online · Birth Preparation</a>
+          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
       </div>
 
@@ -858,8 +855,9 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             <li><strong>For birth preparation:</strong> Practice breathing, relaxation, visualization, and self-hypnosis together. Your partner will learn practical ways to offer reassurance, support your comfort, and help communicate your preferences during labor and birth.</li>
           </ul>
           <p class="cb-fine">Sessions are tailored to your shared goals and individual needs, giving both of you space to ask questions and prepare together.</p>
+          <p class="cb-fine">Pay online and Jacqui will be in touch to schedule your sessions.</p>
         </div>
-        <a class="btn btn-clay" href="https://buy.stripe.com/00wfZjbkQ6sDa6Mc42bfO0k" target="_blank" rel="noopener">Book &amp; Pay Online</a>
+        <a class="btn btn-clay" href="https://buy.stripe.com/00wfZjbkQ6sDa6Mc42bfO0k" target="_blank" rel="noopener">Pay Online</a>
       </div>
 
       <!-- Stork Ready childbirth education -->
@@ -908,7 +906,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <h4>Postpartum Relaxation Series</h4>
           <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
           <p class="price-note">Covers all 3 sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Saturdays, 10:30 to 11:30am · once a month for 3 months</div>
+          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Saturdays, 10:30 to 11:30am · choose any 3 dates</div>
           <p class="card-desc">A welcoming space to pause, recharge, and connect with others navigating the postpartum transition. Learn practical relaxation tools you can use during busy days, interrupted nights, and moments that feel overwhelming.</p>
           <details class="sessions">
             <summary>What the three sessions cover</summary>
@@ -920,17 +918,19 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           </details>
           <p class="card-alert"><span>The small-group series is for adults only. <strong>Babies are welcome in private sessions.</strong></span></p>
           <div class="dates" data-program="postpartum">
-            <p class="dates-help">This series meets <strong>once a month for three months</strong>, same small group each time. Upcoming session dates:</p>
+            <p class="dates-help"><strong>Choose any 3</strong> of the available dates below. Pay online and Jacqui will be in touch to schedule your sessions.</p>
             <div class="date-group">
               <div class="dlabel">Saturday small group · 10:30 to 11:30am</div>
               <div class="date-grid" data-series="postpartum-sat">
-                <span class="date-chip">Oct 10 · Nov 7 · Dec 5</span>
+                <span class="date-chip">Oct 10 · 24 · 31</span>
+                <span class="date-chip">Nov 7 · 14 · 21</span>
+                <span class="date-chip">Dec 5 · 12</span>
               </div>
             </div>
           </div>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/7sY7sN3So6sDfr6fgebfO0d" target="_blank" rel="noopener">Reserve &amp; Pay Online</a>
-          <p class="card-alt-contact">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+          <a class="btn btn-clay" href="https://buy.stripe.com/7sY7sN3So6sDfr6fgebfO0d" target="_blank" rel="noopener">Pay Online</a>
+          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
 
         <!-- Postpartum: private coaching -->
@@ -953,8 +953,8 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <p class="card-alert"><span><strong>Your baby is welcome.</strong> We can pause for feeding, soothing, or changing and adapt relaxation practices around having your baby with you. There is no expectation that your baby will remain quiet or that the session will be uninterrupted.</span></p>
           <p class="card-note">Facilitated by a Certified Hypnotherapist &amp; Childbirth Educator.</p>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/00w9AV74A2cna6MecabfO0e" target="_blank" rel="noopener">Book &amp; Pay Online</a>
-          <p class="card-alt-contact">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+          <a class="btn btn-clay" href="https://buy.stripe.com/00w9AV74A2cna6MecabfO0e" target="_blank" rel="noopener">Pay Online</a>
+          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
       </div>
 
@@ -969,8 +969,9 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <p>Everything included in the private postpartum program, with your partner participating alongside you. These sessions give both partners space to explore the transition to parenthood, develop their own tools for calm, and learn how to support each other.</p>
           <p>Together, we can focus on communicating needs, sharing responsibilities, understanding different experiences, and maintaining connection as your routines and relationship evolve. Guided hypnosis and relaxation practices are tailored to your shared goals and individual needs.</p>
           <p class="cb-fine">Your baby is welcome in these private sessions, too. We work around your baby's needs, with time for feeding, soothing, changing, and breaks.</p>
+          <p class="cb-fine">Pay online and Jacqui will be in touch to schedule your sessions.</p>
         </div>
-        <a class="btn btn-clay" href="https://buy.stripe.com/4gM3cxagMbMX1Agd86bfO0g" target="_blank" rel="noopener">Book &amp; Pay Online</a>
+        <a class="btn btn-clay" href="https://buy.stripe.com/4gM3cxagMbMX1Agd86bfO0g" target="_blank" rel="noopener">Pay Online</a>
       </div>
 
       <div class="panel-cta">
@@ -1039,8 +1040,8 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             </details>
             <p class="card-outro">The focus can evolve throughout the program as your needs change.</p>
             <p class="card-note">Facilitated by a Certified Hypnotherapist.</p>
-            <a class="btn btn-clay" href="https://buy.stripe.com/7sYeVfgFaeZ93Io9VUbfO0i" target="_blank" rel="noopener">Book &amp; Pay Online</a>
-            <p class="card-alt-contact" style="text-align:left">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+            <a class="btn btn-clay" href="https://buy.stripe.com/7sYeVfgFaeZ93Io9VUbfO0i" target="_blank" rel="noopener">Pay Online</a>
+            <p class="card-alt-contact" style="text-align:left">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
           </div>
         </div>
       </div>
@@ -1062,8 +1063,9 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             <li>Support each other while making space for your individual wellbeing</li>
           </ul>
           <p class="cb-fine">Each session is tailored to your shared goals and personal needs, with time for conversation, guided practice, and reflection.</p>
+          <p class="cb-fine">Pay online and Jacqui will be in touch to schedule your sessions.</p>
         </div>
-        <a class="btn btn-clay" href="https://buy.stripe.com/bJeeVf9cI8ALdiY5FEbfO0j" target="_blank" rel="noopener">Book &amp; Pay Online</a>
+        <a class="btn btn-clay" href="https://buy.stripe.com/bJeeVf9cI8ALdiY5FEbfO0j" target="_blank" rel="noopener">Pay Online</a>
       </div>
 
       <div class="sub-head">
@@ -1077,7 +1079,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <h4>Women's Wellness Relaxation Series</h4>
           <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
           <p class="price-note">Covers all 3 sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Thursdays, 7:30 to 8:30pm · once a month for 3 months</div>
+          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Thursdays, 7:15 to 8:15pm · choose any 3 dates</div>
           <p class="card-desc">A welcoming space for women of all ages and stages of life to pause, deeply relax, and reconnect with themselves. This series may be especially supportive for caregivers, busy professionals, mothers, empty nesters, or women navigating any other life transition, and anyone who spends much of her time caring for others, managing responsibilities, or moving from one demand to the next.</p>
           <p class="card-desc">You do not need to be experiencing a particular challenge to participate. Across three guided sessions, you will learn and practice hypnosis, visualization, breathing, and self-hypnosis techniques designed to help calm the nervous system and create a greater sense of balance.</p>
           <details class="sessions">
@@ -1101,17 +1103,19 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             </ul>
           </div>
           <div class="dates" data-program="wellness">
-            <p class="dates-help">This series meets <strong>once a month for three months</strong>, same small group each time. Upcoming session dates:</p>
+            <p class="dates-help"><strong>Choose any 3</strong> of the available dates below. Pay online and Jacqui will be in touch to schedule your sessions.</p>
             <div class="date-group">
-              <div class="dlabel">Thursday small group · 7:30 to 8:30pm</div>
+              <div class="dlabel">Thursday small group · 7:15 to 8:15pm</div>
               <div class="date-grid" data-series="wellness-thu">
-                <span class="date-chip">Oct 8 · Nov 12 · Dec 17</span>
+                <span class="date-chip">Oct 8 · 15 · 22</span>
+                <span class="date-chip">Nov 5 · 12 · 19</span>
+                <span class="date-chip">Dec 3 · 10 · 17</span>
               </div>
             </div>
           </div>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/28E8wRagMdV55Qw0lkbfO07" target="_blank" rel="noopener">Reserve &amp; Pay Online</a>
-          <p class="card-alt-contact">Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
+          <a class="btn btn-clay" href="https://buy.stripe.com/28E8wRagMdV55Qw0lkbfO07" target="_blank" rel="noopener">Pay Online</a>
+          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
 
         <!-- Wellness: perimenopause & menopause series -->
