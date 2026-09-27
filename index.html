@@ -83,9 +83,9 @@
   //      "Fertility - Wednesday"
   //      "Pregnancy - Thursday"    "Postpartum - Saturday"
   //      "Wellness - Thursday"
-  //      "Menopause - Saturday"    "Support Group"
+  //      "Support Group"
   //    Program words the code understands: Fertility, Pregnancy (or Birth),
-  //    Postpartum, Wellness, Menopause, Support (the free support group).
+  //    Postpartum, Wellness, Support (the free support group).
   //    Each row is one session set. In a cell, just type the dates separated by
   //    commas, e.g.   Sep 9, 16, 23   — the page renders that as a chip
   //    ("Sep 9 · 16 · 23"). No special symbols needed.
@@ -226,6 +226,7 @@ section{padding:clamp(64px,9vw,118px) 0;position:relative;scroll-margin-top:86px
 /* ---------- offerings ---------- */
 #offerings{background:var(--paper)}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:stretch}
+.cards.single{grid-template-columns:minmax(0,560px);justify-content:center}
 
 /* ---------- offerings: stage tabs ---------- */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:clamp(34px,4.5vw,50px)}
@@ -305,6 +306,8 @@ section{padding:clamp(64px,9vw,118px) 0;position:relative;scroll-margin-top:86px
 .consult-banner.duo::after{display:none}
 .consult-banner.duo .cb-badge{background:var(--clay);color:var(--ink)}
 .consult-banner.duo .cb-list li::before{background:var(--sage)}
+.consult-banner .cb-pay{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.6em;position:relative;z-index:1}
+.consult-banner .cb-pay .btn{padding:.55em 1.1em;font-size:.85rem;background:rgb(255 255 255 /.6)}
 .consult-banner .cb-fine{font-size:.78rem;color:rgb(61 58 49 /.6);margin-top:.9em}
 .consult-banner .cb-list{list-style:none;margin:.9em 0 0;padding:0;display:grid;gap:.35em;
   grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));max-width:64ch}
@@ -724,7 +727,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         <div class="info">
           <h4>Your Journey Is Welcome Here</h4>
           <p>There are many ways to become a parent. Whether you are trying to conceive naturally, pursuing IUI or IVF, using donor eggs, sperm, or embryos, or welcoming a child through surrogacy or adoption, you are welcome at The Fertility Collective.</p>
-          <p>We welcome individuals and couples of all genders, sexual orientations, and relationship statuses, including those pursuing parenthood on their own.</p>
+          <p>We welcome individuals and couples of all backgrounds, cultures, genders, sexual orientations, and relationship statuses, including those pursuing parenthood on their own.</p>
           <p>Our coaching, guided hypnosis, and relaxation practices offer space to explore your feelings, navigate uncertainty, and build calm and confidence. Your support is shaped around your experience and the path you are taking toward parenthood.</p>
         </div>
       </div>
@@ -819,7 +822,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
 
         <!-- Setting: private -->
         <div class="card">
-          <h4>Private Pregnancy Coaching + Guided Hypnosis</h4>
+          <h4>Private Pregnancy and/or Preparation for Birth + Guided Hypnosis</h4>
           <div class="price-row"><span class="price-pill">$475 <small>/ 3 sessions · private</small></span></div>
           <p class="price-note">Covers all 3 private sessions, not per session.</p>
           <div class="card-meta">Private, one-on-one · 3 sessions · 90 min each</div>
@@ -835,8 +838,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           </div>
           <p class="card-note">Facilitated by a Certified Hypnotherapist &amp; Childbirth Educator.</p>
           <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/4gMcN774A3gr6UA3xwbfO0n" target="_blank" rel="noopener">Pay Online · Pregnancy</a>
-          <a class="btn btn-ghost" href="https://buy.stripe.com/8x26oJbkQ5ozdiYc42bfO0m" target="_blank" rel="noopener" style="margin-top:.6em">Pay Online · Birth Preparation</a>
+          <a class="btn btn-clay" href="https://buy.stripe.com/4gMcN774A3gr6UA3xwbfO0n" target="_blank" rel="noopener">Pay Online · Pregnancy/Birth</a>
           <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
       </div>
@@ -876,6 +878,19 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <p class="cb-fine">Together, these offerings provide education, practical preparation, and personalized emotional support as you approach birth.</p>
         </div>
         <a class="btn btn-clay" href="https://www.storkready.com" target="_blank" rel="noopener">Explore Classes at StorkReady.com</a>
+      </div>
+
+      <div class="info-grid">
+        <div class="info">
+          <h4>Why Three Sessions?</h4>
+          <p>Learning relaxation and self-hypnosis takes practice. Three sessions give you time to become familiar with the techniques, try them between visits, ask questions, and build on what feels helpful as your pregnancy progresses. The goal is to leave with tools you feel comfortable continuing on your own, through pregnancy and into birth.</p>
+        </div>
+        <div class="info">
+          <h4>Your Pregnancy Is Welcome Here</h4>
+          <p>Every pregnancy and birth is unique. Whether this is your first baby or you are growing your family, whether you conceived naturally, through fertility treatment, or with donor support, or you are pregnant after a loss, you are welcome at The Fertility Collective.</p>
+          <p>We welcome individuals and couples of all backgrounds, cultures, genders, sexual orientations, and relationship statuses, including those preparing to parent on their own.</p>
+          <p>Our coaching, guided hypnosis, and relaxation practices offer space to explore your feelings, prepare for birth, and build calm and confidence. Your support is shaped around your experience, your preferences, and the birth you are hoping for.</p>
+        </div>
       </div>
 
       <div class="panel-cta">
@@ -974,6 +989,19 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         <a class="btn btn-clay" href="https://buy.stripe.com/4gM3cxagMbMX1Agd86bfO0g" target="_blank" rel="noopener">Pay Online</a>
       </div>
 
+      <div class="info-grid">
+        <div class="info">
+          <h4>Why Three Sessions?</h4>
+          <p>Learning relaxation and self-hypnosis takes practice. Three sessions give you time to become familiar with the techniques, try them between visits, even in short moments during busy days, ask questions, and build on what feels helpful. The goal is to leave with tools you feel comfortable continuing on your own as your routines change.</p>
+        </div>
+        <div class="info">
+          <h4>Your Experience Is Welcome Here</h4>
+          <p>There is no single way to experience life after welcoming a baby. Whether you are a first-time parent or adding to your family, whether your baby arrived by vaginal birth, cesarean, surrogacy, or adoption, and however you are feeding your baby, you are welcome at The Fertility Collective.</p>
+          <p>We welcome individuals and couples of all backgrounds, cultures, genders, sexual orientations, and relationship statuses, including those parenting on their own.</p>
+          <p>Our coaching, guided hypnosis, and relaxation practices offer space to explore your feelings, find moments of rest, and build calm and confidence. Your support is shaped around your experience, your family, and the changes you are navigating.</p>
+        </div>
+      </div>
+
       <div class="panel-cta">
         <div class="pc-text">
           <h4>Let's find the right fit</h4>
@@ -1008,9 +1036,6 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             <div class="includes">
               <div class="ilabel">Your sessions may focus on</div>
               <ul>
-                <li><strong>Fertility:</strong> Navigating uncertainty, treatment, changing plans, or your path toward parenthood.</li>
-                <li><strong>Pregnancy and birth:</strong> Developing relaxation practices and exploring your hopes, concerns, and preparation.</li>
-                <li><strong>Postpartum:</strong> Adjusting to new responsibilities, communicating your needs, and reconnecting with yourself.</li>
                 <li><strong>Parenting:</strong> Making space for your wellbeing while navigating the emotional demands of caring for others.</li>
                 <li><strong>Perimenopause and menopause:</strong> Supporting your emotional wellbeing and sense of self through this transition.</li>
                 <li><strong>Empty nesting:</strong> Exploring changing roles, relationships, and opportunities as your children become more independent.</li>
@@ -1073,7 +1098,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         <p>No previous experience with hypnosis is needed. Participate, relax, and share only what feels comfortable.</p>
       </div>
 
-      <div class="cards">
+      <div class="cards single">
         <!-- Wellness: monthly small-group series -->
         <div class="card">
           <h4>Women's Wellness Relaxation Series</h4>
@@ -1118,47 +1143,6 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
           <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
         </div>
 
-        <!-- Wellness: perimenopause & menopause series -->
-        <div class="card">
-          <h4>Perimenopause &amp; Menopause Relaxation Series</h4>
-          <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
-          <p class="price-note">Covers all 3 sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each</div>
-          <p class="card-desc">Perimenopause and menopause can bring changes in sleep, energy, mood, concentration, body comfort, relationships, and your sense of self. This three-session series offers a calm, welcoming space to slow down, care for your emotional wellbeing, and feel supported through this transition.</p>
-          <p class="card-desc">Through guided hypnosis, visualization, intentional breathing, and self-hypnosis, you will learn practical techniques to help calm the nervous system, release tension, and respond to challenging moments with greater steadiness and self-compassion.</p>
-          <details class="sessions">
-            <summary>What the three sessions cover</summary>
-            <ol>
-              <li><span class="s-num">01</span><div><span class="s-title">Creating Calm Through Change</span>Step away from daily responsibilities and create space to acknowledge what you are experiencing. Learn how hypnosis, breathing, and relaxation can help your mind and body settle while beginning a simple practice to use at home.</div></li>
-              <li><span class="s-num">02</span><div><span class="s-title">Supporting Rest, Balance, and Emotional Wellbeing</span>Build on your relaxation practice with guided hypnosis and visualization focused on rest, self-compassion, and reconnecting with your needs. Explore techniques you can use when you feel tense, overwhelmed, restless, or emotionally unsettled.</div></li>
-              <li><span class="s-num">03</span><div><span class="s-title">Moving Forward With Confidence</span>Bring your tools together and create a realistic self-hypnosis and relaxation practice that fits your everyday life. Reflect on this stage as a time of transition, personal growth, and renewed attention to your own wellbeing.</div></li>
-            </ol>
-          </details>
-          <div class="includes">
-            <div class="ilabel">This series offers support for women experiencing</div>
-            <ul>
-              <li>Changes in sleep, energy, mood, or concentration</li>
-              <li>Increased stress, tension, or feeling overwhelmed</li>
-              <li>Changing family roles, relationships, or responsibilities</li>
-              <li>A desire to reconnect with themselves and their needs</li>
-              <li>Questions about identity and this next season of life</li>
-              <li>The need for more rest, balance, confidence, and self-compassion</li>
-            </ul>
-          </div>
-          <div class="dates" data-program="menopause">
-            <p class="dates-help">This series runs as <strong>three sessions</strong> with the same small group. Upcoming session dates:</p>
-            <div class="date-group">
-              <div class="dlabel tba">Small group · schedule to be announced</div>
-              <div class="date-grid" data-series="menopause">
-                <span class="date-chip tba">Dates coming soon · contact us to be the first to know</span>
-              </div>
-            </div>
-          </div>
-          <p class="card-note">This series provides relaxation and emotional wellness support. It does not replace medical advice, diagnosis, or treatment for perimenopause or menopause symptoms.</p>
-          <div class="spacer"></div>
-          <a class="btn btn-clay" href="#contact">Get in Touch to Reserve</a>
-          <p class="card-alt-contact">Or <a class="under" href="tel:+19788861869">call or text 978.886.1869</a></p>
-        </div>
       </div>
 
       <!-- Wellness: create your own private group series -->
@@ -1184,9 +1168,28 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             <li>General relaxation and stress reduction</li>
           </ul>
           <p class="cb-fine">No previous experience with hypnosis is needed. Dates and times are arranged with your group. Contact us to discuss your chosen focus, group size, availability, and pricing.</p>
-          <p class="cb-fine">Already planned your series with Jacqui? Pay online for your group of <a class="under" href="https://buy.stripe.com/4gMbJ31Kg18jen27NMbfO09" target="_blank" rel="noopener">3</a>, <a class="under" href="https://buy.stripe.com/bJecN70Gc4kven2ecabfO0a" target="_blank" rel="noopener">4</a>, <a class="under" href="https://buy.stripe.com/bJedRb60w18j3IoaZYbfO0b" target="_blank" rel="noopener">5</a>, or <a class="under" href="https://buy.stripe.com/dRmeVf0Gc7wHdiYaZYbfO0c" target="_blank" rel="noopener">6</a>.</p>
+          <p class="cb-fine">Already planned your series with Jacqui? Pay online for your group size:</p>
+          <div class="cb-pay">
+            <a class="btn btn-ghost" href="https://buy.stripe.com/4gMbJ31Kg18jen27NMbfO09" target="_blank" rel="noopener">Group of 3</a>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/bJecN70Gc4kven2ecabfO0a" target="_blank" rel="noopener">Group of 4</a>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/bJedRb60w18j3IoaZYbfO0b" target="_blank" rel="noopener">Group of 5</a>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/dRmeVf0Gc7wHdiYaZYbfO0c" target="_blank" rel="noopener">Group of 6</a>
+          </div>
         </div>
         <a class="btn btn-clay" href="#contact">Plan a Private Series</a>
+      </div>
+
+      <div class="info-grid">
+        <div class="info">
+          <h4>Why Three Sessions?</h4>
+          <p>Learning relaxation and self-hypnosis takes practice. Three sessions give you time to become familiar with the techniques, try them between visits, ask questions, and notice what feels helpful in your everyday life. The goal is to leave with tools you feel comfortable continuing on your own.</p>
+        </div>
+        <div class="info">
+          <h4>Every Season of Life Is Welcome Here</h4>
+          <p>Whether you are parenting, caregiving, navigating perimenopause or menopause, adjusting to an empty nest, or stepping into a new chapter, you are welcome at The Fertility Collective. You do not need to be experiencing a particular challenge to receive support.</p>
+          <p>We welcome women of all ages, backgrounds, cultures, sexual orientations, and relationship statuses, along with the partners who would like to join them.</p>
+          <p>Our coaching, guided hypnosis, and relaxation practices offer space to explore your feelings, navigate change, and build calm and confidence. Your support is shaped around your experience and what matters most to you right now.</p>
+        </div>
       </div>
 
       <div class="panel-cta">
@@ -1508,7 +1511,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
      Sheet layout: one column per series. Row 1 is the header; each column is
      matched to a date box on the page by its header text:
        - a PROGRAM word:  Fertility · Pregnancy (or Birth) · Postpartum ·
-                          Wellness · Menopause · Support (the free support group)
+                          Wellness · Support (the free support group)
        - optionally a DAY: Monday … Sunday (any spelling that starts with the
                           first three letters works)
      e.g. "Fertility - Wednesday" → the Wednesday box in the fertility card,
