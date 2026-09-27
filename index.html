@@ -306,8 +306,12 @@ section{padding:clamp(64px,9vw,118px) 0;position:relative;scroll-margin-top:86px
 .consult-banner.duo::after{display:none}
 .consult-banner.duo .cb-badge{background:var(--clay);color:var(--ink)}
 .consult-banner.duo .cb-list li::before{background:var(--sage)}
-.consult-banner .cb-pay{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.6em;position:relative;z-index:1}
-.consult-banner .cb-pay .btn{padding:.55em 1.1em;font-size:.85rem;background:rgb(255 255 255 /.6)}
+.consult-banner .cb-side{flex:none;display:flex;flex-direction:column;gap:.55em;min-width:210px;position:relative;z-index:1}
+.consult-banner .cb-size-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep)}
+.consult-banner .cb-select{font:600 .95rem var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.7em 1.1em;cursor:pointer}
+.consult-banner .cb-side .btn{justify-content:center}
+.consult-banner .cb-side-link{font-size:.82rem;text-align:center;color:var(--sage-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.consult-banner .cb-side{width:100%}}
 .consult-banner .cb-fine{font-size:.78rem;color:rgb(61 58 49 /.6);margin-top:.9em}
 .consult-banner .cb-list{list-style:none;margin:.9em 0 0;padding:0;display:grid;gap:.35em;
   grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));max-width:64ch}
@@ -1167,16 +1171,20 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
             <li>Confidence, personal growth, rest, or reconnecting with yourself</li>
             <li>General relaxation and stress reduction</li>
           </ul>
-          <p class="cb-fine">No previous experience with hypnosis is needed. Dates and times are arranged with your group. Contact us to discuss your chosen focus, group size, availability, and pricing.</p>
-          <p class="cb-fine">Already planned your series with Jacqui? Pay online for your group size:</p>
-          <div class="cb-pay">
-            <a class="btn btn-ghost" href="https://buy.stripe.com/4gMbJ31Kg18jen27NMbfO09" target="_blank" rel="noopener">Group of 3</a>
-            <a class="btn btn-ghost" href="https://buy.stripe.com/bJecN70Gc4kven2ecabfO0a" target="_blank" rel="noopener">Group of 4</a>
-            <a class="btn btn-ghost" href="https://buy.stripe.com/bJedRb60w18j3IoaZYbfO0b" target="_blank" rel="noopener">Group of 5</a>
-            <a class="btn btn-ghost" href="https://buy.stripe.com/dRmeVf0Gc7wHdiYaZYbfO0c" target="_blank" rel="noopener">Group of 6</a>
-          </div>
+          <p class="cb-fine">No previous experience with hypnosis is needed. Dates and times are arranged with your group. Pricing depends on the size of your group.</p>
+          <p class="cb-fine">Choose your group size and pay online, and Jacqui will be in touch to plan your focus and schedule your sessions.</p>
         </div>
-        <a class="btn btn-clay" href="#contact">Plan a Private Series</a>
+        <div class="cb-side">
+          <label class="cb-size-label" for="groupSize">Group size</label>
+          <select class="cb-select" id="groupSize">
+            <option value="https://buy.stripe.com/4gMbJ31Kg18jen27NMbfO09">3 participants</option>
+            <option value="https://buy.stripe.com/bJecN70Gc4kven2ecabfO0a">4 participants</option>
+            <option value="https://buy.stripe.com/bJedRb60w18j3IoaZYbfO0b">5 participants</option>
+            <option value="https://buy.stripe.com/dRmeVf0Gc7wHdiYaZYbfO0c">6 participants</option>
+          </select>
+          <a class="btn btn-clay" id="groupPay" href="https://buy.stripe.com/4gMbJ31Kg18jen27NMbfO09" target="_blank" rel="noopener">Pay Online</a>
+          <a class="cb-side-link" href="#contact">Questions first? Contact Jacqui</a>
+        </div>
       </div>
 
       <div class="info-grid">
@@ -1503,6 +1511,12 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
       show('Opening your email app… if nothing happens, email '+EMAIL+' directly.', true);
     }
   });
+
+  /* ---------- create-your-own series: Pay Online follows the chosen group size ---------- */
+  var groupSize = document.getElementById('groupSize'), groupPay = document.getElementById('groupPay');
+  if(groupSize && groupPay){
+    groupSize.addEventListener('change', function(){ groupPay.href = groupSize.value; });
+  }
 
   /* ---------- live class dates from a published Google Sheet (optional) ----------
      The HTML already contains the current dates as a fallback. If a sheet URL is
