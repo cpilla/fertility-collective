@@ -10,8 +10,8 @@ only ever edit that sheet — you never touch the website itself.
 The header (row 1) of each column tells the website which date box it fills.
 A header is a **program word** plus, optionally, a **day of the week**:
 
-| Fertility - Wednesday | Fertility - Saturday | Pregnancy - Thursday | Pregnancy - Saturday | Postpartum - Tuesday | Wellness - Thursday | Menopause - Saturday | Support Group |
-| --------------------- | -------------------- | -------------------- | -------------------- | -------------------- | ------------------- | -------------------- | ------------- |
+| Fertility - Wednesday | Pregnancy - Thursday | Pregnancy - Saturday | Postpartum - Saturday | Wellness - Thursday | Menopause - Saturday | Support Group |
+| --------------------- | -------------------- | -------------------- | --------------------- | ------------------- | -------------------- | ------------- |
 
 Program words the website understands (capitalisation doesn't matter):
 

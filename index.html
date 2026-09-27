@@ -80,7 +80,7 @@
   //
   //    One column per series. Column order doesn't matter — the code matches on
   //    the header text: a program word plus (optionally) a day of the week, e.g.
-  //      "Fertility - Wednesday"   "Fertility - Saturday"
+  //      "Fertility - Wednesday"
   //      "Pregnancy - Thursday"    "Pregnancy - Saturday"
   //      "Postpartum - Tuesday"    "Wellness - Thursday"
   //      "Menopause - Saturday"    "Support Group"
@@ -91,6 +91,11 @@
   //    ("Sep 9 · 16 · 23"). No special symbols needed.
   //    (See "How to update class dates.md" for the simple step-by-step.)
   window.SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1eFqQ0Zpfd2dnN6FtQrDFUSuJkigbZDGKZz0-0LScudc/gviz/tq?tqx=out:csv&gid=1646507321";
+
+  // 3) Series that are not currently offered. Any sheet column for these is ignored,
+  //    so a leftover column can't bring a retired group back onto the page.
+  //    Format: program-day, e.g. "fertility-sat". Remove an entry to re-enable it.
+  window.HIDDEN_SERIES = ["fertility-sat"];
 </script>
 
 <style>
@@ -1512,6 +1517,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
      Each non-empty cell becomes one chip; commas inside a cell are shown as
      " · " (so Jacqui types "Sep 9, 16, 23"). */
   var SHEET_CSV_URL = (window.SHEET_CSV_URL || '').trim();
+  var HIDDEN_SERIES = window.HIDDEN_SERIES || [];
   // Be forgiving about the Google Sheets URL form:
   //  - gviz links (…/gviz/tq?tqx=out:csv) already request CSV — leave them alone
   //  - a "publish to web" page link (…/pubhtml) gets converted to CSV output
@@ -1617,7 +1623,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         var cols = rows[0].map(seriesForHeader);
         var buckets = [];               // one {info, chips} per recognised column
         cols.forEach(function(info, idx){
-          if(!info) return;
+          if(!info || HIDDEN_SERIES.indexOf(info.key) > -1) return;
           var chips = [];
           rows.slice(1).forEach(function(r){
             var val = (r[idx] || '').trim();
