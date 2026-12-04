@@ -61,7 +61,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- ============================================================
-     CONFIG  —  Cameron, edit these two values, that's it.
+     CONFIG  —  contact-form settings.
      ============================================================ -->
 <script>
   // 1) Contact-form delivery via Web3Forms (free, no activation step). Submissions
@@ -71,31 +71,6 @@
   //    Leave FORM_ENDPOINT "" to fall back to opening a mailto: draft instead.
   window.CONTACT_EMAIL = "fertilitycollectiveinfo@gmail.com";
   window.FORM_ENDPOINT = "https://api.web3forms.com/submit";
-
-  // 2) (Optional) Let Jacqui edit the class dates herself from a Google Sheet.
-  //    Requirement: the sheet's General access must be "Anyone with the link → Viewer".
-  //    Build the URL from the sheet's edit link (no "publish to web" step needed):
-  //      https://docs.google.com/spreadsheets/d/<SHEET_ID>/gviz/tq?tqx=out:csv&gid=<TAB_GID>
-  //    Leave "" and the page just uses the dates already written into the HTML below.
-  //
-  //    One column per series. Column order doesn't matter — the code matches on
-  //    the header text: a program word plus (optionally) a day of the week, e.g.
-  //      "Fertility - Wednesday"
-  //      "Pregnancy - Thursday"    "Postpartum - Saturday"
-  //      "Wellness - Thursday"
-  //      "Support Group"
-  //    Program words the code understands: Fertility, Pregnancy (or Birth),
-  //    Postpartum, Wellness, Support (the free support group).
-  //    Each row is one session set. In a cell, just type the dates separated by
-  //    commas, e.g.   Sep 9, 16, 23   — the page renders that as a chip
-  //    ("Sep 9 · 16 · 23"). No special symbols needed.
-  //    (See "How to update class dates.md" for the simple step-by-step.)
-  window.SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1eFqQ0Zpfd2dnN6FtQrDFUSuJkigbZDGKZz0-0LScudc/gviz/tq?tqx=out:csv&gid=1646507321";
-
-  // 3) Series that are not currently offered. Any sheet column for these is ignored,
-  //    so a leftover column can't bring a retired group back onto the page.
-  //    Format: program-day, e.g. "fertility-sat". Remove an entry to re-enable it.
-  window.HIDDEN_SERIES = ["fertility-sat", "pregnancy-sat"];
 </script>
 
 <style>
@@ -289,8 +264,6 @@ section{padding:clamp(64px,9vw,118px) 0;position:relative;scroll-margin-top:86px
 .consult-banner h3,.consult-banner h4{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.15;margin-bottom:.25em}
 .consult-banner p{color:rgb(61 58 49 /.8);font-size:.98rem;max-width:64ch;margin:0}
 .consult-banner p + p{margin-top:.6em}
-.consult-banner .cb-dates{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.9em}
-.consult-banner .cb-dates .date-chip{background:rgb(255 255 255 /.65);border-color:rgb(255 255 255 /.7)}
 .consult-banner .btn{flex:none;white-space:nowrap}
 @media(max-width:760px){
   .consult-banner{flex-direction:column;align-items:stretch;gap:18px;padding:26px 24px}
@@ -299,6 +272,7 @@ section{padding:clamp(64px,9vw,118px) 0;position:relative;scroll-margin-top:86px
   .consult-banner .btn{width:100%;justify-content:center}
 }
 /* partner referral — same shape as the consult banner, warmer palette */
+.consult-banner.workshops{max-width:900px;margin:clamp(36px,5vw,56px) auto 0}
 .consult-banner.partner{background:linear-gradient(150deg,var(--blush),#F7EDE1);margin:28px 0 0}
 .consult-banner.partner .cb-badge{background:var(--clay-deep);color:var(--ink)}
 /* "with your partner" add-on — same shape, quiet white surface so it reads as an option, not a promo */
@@ -350,19 +324,6 @@ section{padding:clamp(64px,9vw,118px) 0;position:relative;scroll-margin-top:86px
 .card-desc{font-size:.95rem;color:var(--ink-soft);margin-bottom:1.1em}
 .price-note{font-size:.74rem;color:var(--ink-soft);margin:-.35em 0 1em;line-height:1.45}
 .card.feature .price-note{color:rgb(250 245 236 /.7)}
-.dates{margin:0 0 1.2em}
-.dates-help{font-size:.82rem;color:var(--ink-soft);margin-bottom:1em;line-height:1.5}
-.dates-help strong{color:var(--sage-deep);font-weight:700}
-.card.feature .dates-help,.card.feature .dates-help strong{color:rgb(250 245 236 /.8)}
-.date-group{margin-bottom:1.1em}
-.date-group:last-child{margin-bottom:0}
-.dates .dlabel{display:flex;align-items:center;gap:.5em;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:.55em}
-.dates .dlabel::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay);flex:none}
-.card.feature .dates .dlabel{color:#fff}
-.date-grid{display:flex;flex-wrap:wrap;gap:.4em}
-.date-chip{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.32em .6em;font-size:.8rem;font-weight:600;color:var(--ink)}
-.date-chip.tba{background:transparent;border-style:dashed;border-color:var(--clay-deep);color:var(--ink-soft);font-weight:500}
-.card.feature .date-chip{background:rgb(255 255 255 /.12);border-color:rgb(255 255 255 /.2);color:#fff}
 .includes{margin:0 0 1.2em}
 .includes .ilabel{display:flex;align-items:center;gap:.5em;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:.7em}
 .includes .ilabel::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay);flex:none}
@@ -531,7 +492,6 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#offerings">Offerings</a>
-      <a href="#support">Support Group</a>
       <a href="#how">How It Helps</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -573,6 +533,19 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
       <p>Our offerings span fertility, pregnancy and birth, postpartum, and women's wellness, including parenting, perimenopause, menopause, and life's other transitions, continuing our commitment to supporting you through every season of life.</p>
       <p>No matter where you are on your path, we're here to walk beside you with compassion, knowledge, and unwavering support.</p>
     </div>
+
+    <!-- Workshops announcement. Update or remove once workshop dates are set. -->
+    <div class="consult-banner workshops reveal" id="workshops">
+      <div class="cb-main">
+        <div class="cb-tags">
+          <span class="cb-badge">Coming in January</span>
+          <span class="cb-meta">New workshops with Jacqui</span>
+        </div>
+        <h3>Workshops Begin in January</h3>
+        <p>Starting in January, Jacqui will be offering workshops alongside her private sessions. Get in touch to be among the first to hear about topics and dates as they are announced.</p>
+      </div>
+      <a class="btn btn-clay" href="#contact">Keep Me Posted</a>
+    </div>
   </div>
 </section>
 
@@ -592,12 +565,11 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
     <div class="sec-head reveal">
       <span class="eyebrow">What We Offer</span>
       <h2>Support for every season of your journey</h2>
-      <p>Small-group series and private sessions that combine guided hypnosis, relaxation, education, and personalized coaching. Choose the area that fits where you are right now.</p>
+      <p>Private sessions with Jacqui that combine guided hypnosis, relaxation, education, and personalized coaching, on your own or with your partner. Choose the area that fits where you are right now.</p>
     </div>
 
     <!-- Stage tabs. Each button controls the panel whose id matches aria-controls.
-         Deep links work too: #fertility, #pregnancy, #postpartum, #wellness (and
-         #support, which lives inside the fertility panel). -->
+         Deep links work too: #fertility, #pregnancy, #postpartum, #wellness. -->
     <div class="tabs reveal" role="tablist" aria-label="Offerings by stage">
       <button class="tab" role="tab" id="tab-fertility" aria-controls="fertility" aria-selected="true" type="button">
         <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10c0-4.2 3-6.5 7.5-6.5C19.5 8 16.5 10 12 10z"/><path d="M12 14.5c0-3.2-2.3-5-6-5 0 3.2 2.3 5 6 5z"/></svg></span>
@@ -630,57 +602,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         <p>Our fertility offerings combine guided hypnosis, relaxation, visualization, and education to support your emotional wellbeing throughout your journey.</p>
       </div>
 
-      <!-- Free monthly support group — full-width banner above the program grid -->
-      <div class="consult-banner" id="support">
-        <div class="cb-main">
-          <div class="cb-tags">
-            <span class="cb-badge">Free to attend</span>
-            <span class="cb-meta">Second Wednesday monthly · 7:15 to 8:15pm</span>
-          </div>
-          <h4>Free Fertility Support Group</h4>
-          <p>Join us in person on the second Wednesday of each month at 7:15 PM for one hour at The Fertility Collective in North Reading. This is a warm, welcoming space to connect, share, and feel supported throughout your fertility journey. Open to individuals and couples navigating fertility at any stage of their journey.</p>
-          <div class="cb-dates" data-series="support">
-            <span class="date-chip">Oct 14</span>
-            <span class="date-chip">Nov 11</span>
-            <span class="date-chip">Dec 9</span>
-          </div>
-        </div>
-        <a class="btn btn-clay" href="https://forms.gle/9m8e8H228XwctgQG7" target="_blank" rel="noopener">Register Free</a>
-      </div>
-
-      <div class="cards">
-        <!-- Fertility: small-group series -->
-        <div class="card">
-          <h4>Fertility Relaxation Series</h4>
-          <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
-          <p class="price-note">Covers all 3 weekly sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each</div>
-          <p class="card-desc">A supportive three-session series where you can step away from the demands of your fertility journey and focus on yourself. Each session combines guided relaxation with practical techniques you can use at home, during appointments, or when the waiting feels especially difficult.</p>
-          <details class="sessions">
-            <summary>What the three sessions cover</summary>
-            <ol>
-              <li><span class="s-num">01</span><div><span class="s-title">Creating Calm</span>Explore the connection between mind and body and learn how guided hypnosis and self-hypnosis can support relaxation. Practice breathing and visualization techniques, experience a guided fertility relaxation, and begin creating a simple daily practice.</div></li>
-              <li><span class="s-num">02</span><div><span class="s-title">Working With Worries and Uncertainty</span>Build on your relaxation practice while exploring the thoughts, fears, and expectations that may feel heavy. Guided hypnosis, reflection, and supportive affirmations offer ways to respond to difficult moments with greater compassion and steadiness.</div></li>
-              <li><span class="s-num">03</span><div><span class="s-title">Carrying Your Practice Forward</span>Bring the tools together and explore how to use them through appointments, treatment, waiting periods, and changing circumstances. Practice self-hypnosis and visualization, and create a manageable plan for continuing your relaxation practice beyond the series.</div></li>
-            </ol>
-          </details>
-          <p class="card-outro">You will have opportunities to connect with others while sharing only what feels comfortable.</p>
-          <div class="dates" data-program="fertility">
-            <p class="dates-help">These sessions run for <strong>three consecutive weeks</strong>, one class a week. Join the Wednesday evening small group and pick whichever session fits your schedule:</p>
-            <div class="date-group">
-              <div class="dlabel">Wednesday small group · 6 to 7pm</div>
-              <div class="date-grid" data-series="fertility-wed">
-                <span class="date-chip">Oct 7 · 14 · 21</span>
-                <span class="date-chip">Nov 4 · 11 · 18</span>
-                <span class="date-chip">Dec 2 · 9 · 16</span>
-              </div>
-            </div>
-          </div>
-          <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/bJeeVf3So4kvdiYgkibfO00" target="_blank" rel="noopener">Pay Online</a>
-          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
-        </div>
-
+      <div class="cards single">
         <!-- Fertility: private coaching -->
         <div class="card">
           <h4>Private Fertility Coaching + Guided Hypnosis</h4>
@@ -739,7 +661,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
       <div class="panel-cta">
         <div class="pc-text">
           <h4>Let's find the right fit</h4>
-          <p>Whether you would appreciate individual support, time with your partner, or the connection of a small group, we would be happy to help you choose.</p>
+          <p>Whether you would appreciate individual support or time together with your partner, we would be happy to help you choose.</p>
         </div>
         <div class="pc-actions">
           <a class="btn btn-clay" href="tel:+19788861869">Call or Text 978.886.1869</a>
@@ -777,7 +699,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
 
         <!-- Focus 2: birth preparation -->
         <div class="card">
-          <span class="card-kicker">Focus · Birth · Private only</span>
+          <span class="card-kicker">Focus · Birth</span>
           <h4>Preparing For Your Birth</h4>
           <p class="card-tag">Preparing your mind and body for labor and birth.</p>
           <p class="card-desc">As birth approaches, your focus may shift toward what labor will feel like, how you will cope, and what support you will need. Our birth preparation sessions combine education, guided hypnosis, and birth preferences guidance to help you feel informed and prepared. You will practice ways to soften tension, steady your breathing, focus your attention, and find rest between moments of effort.</p>
@@ -795,35 +717,11 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
       </div>
 
       <div class="sub-head">
-        <h3>Choose Your Setting</h3>
-        <p>Pregnancy relaxation and support is offered in a small group or privately. Preparing For Your Birth is offered privately only, so every session can be shaped around your birth, your preferences, and your questions.</p>
+        <h3>Private Sessions</h3>
+        <p>Pregnancy support and birth preparation are offered privately, so every session can be shaped around you, your preferences, and your questions.</p>
       </div>
 
-      <div class="cards">
-        <!-- Setting: small group -->
-        <div class="card">
-          <h4>Small-Group Pregnancy Relaxation Series</h4>
-          <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
-          <p class="price-note">Covers all 3 sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Thursdays, 6 to 7pm · choose any 3 dates</div>
-          <p class="card-desc">Three one-hour sessions offering guided practice, education, and connection with others navigating pregnancy.</p>
-          <p class="card-note">Preparing For Your Birth is offered privately only, not in the small group.</p>
-          <div class="dates" data-program="pregnancy">
-            <p class="dates-help"><strong>Choose any 3</strong> of the available dates below. Pay online and Jacqui will be in touch to schedule your sessions.</p>
-            <div class="date-group">
-              <div class="dlabel">Thursday small group · 6 to 7pm</div>
-              <div class="date-grid" data-series="pregnancy-thu">
-                <span class="date-chip">Oct 8 · 15 · 22</span>
-                <span class="date-chip">Nov 5 · 12 · 19</span>
-                <span class="date-chip">Dec 3 · 10 · 17</span>
-              </div>
-            </div>
-          </div>
-          <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/7sY00l60w5oz0wc4BAbfO02" target="_blank" rel="noopener">Pay Online</a>
-          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
-        </div>
-
+      <div class="cards single">
         <!-- Setting: private -->
         <div class="card">
           <h4>Private Pregnancy and/or Preparation for Birth + Guided Hypnosis</h4>
@@ -919,39 +817,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         <p>Our postpartum offerings combine guided hypnosis, relaxation, reflection, and supportive education to help you find moments of calm, communicate your needs, and feel more connected to yourself.</p>
       </div>
 
-      <div class="cards">
-        <!-- Postpartum: small-group series -->
-        <div class="card">
-          <h4>Postpartum Relaxation Series</h4>
-          <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
-          <p class="price-note">Covers all 3 sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Saturdays, 10:30 to 11:30am · choose any 3 dates</div>
-          <p class="card-desc">A welcoming space to pause, recharge, and connect with others navigating the postpartum transition. Learn practical relaxation tools you can use during busy days, interrupted nights, and moments that feel overwhelming.</p>
-          <details class="sessions">
-            <summary>What the three sessions cover</summary>
-            <ol>
-              <li><span class="s-num">01</span><div><span class="s-title">Finding Moments of Calm</span>Begin breathing, guided relaxation, and self-hypnosis practices that can fit into life with a new baby. Explore small, manageable ways to make space for yourself.</div></li>
-              <li><span class="s-num">02</span><div><span class="s-title">Making Room for Your Experience</span>Explore changing emotions, expectations, and your sense of identity. Guided hypnosis and reflection offer space for self-compassion without pressure to experience postpartum a certain way.</div></li>
-              <li><span class="s-num">03</span><div><span class="s-title">Building Your Supportive Routine</span>Bring your tools together into a flexible daily practice. Explore asking for help, communicating your needs, and creating realistic opportunities for rest and connection.</div></li>
-            </ol>
-          </details>
-          <p class="card-alert"><span>The small-group series is for adults only. <strong>Babies are welcome in private sessions.</strong></span></p>
-          <div class="dates" data-program="postpartum">
-            <p class="dates-help"><strong>Choose any 3</strong> of the available dates below. Pay online and Jacqui will be in touch to schedule your sessions.</p>
-            <div class="date-group">
-              <div class="dlabel">Saturday small group · 10:30 to 11:30am</div>
-              <div class="date-grid" data-series="postpartum-sat">
-                <span class="date-chip">Oct 10 · 24 · 31</span>
-                <span class="date-chip">Nov 7 · 14 · 21</span>
-                <span class="date-chip">Dec 5 · 12</span>
-              </div>
-            </div>
-          </div>
-          <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/7sY7sN3So6sDfr6fgebfO0d" target="_blank" rel="noopener">Pay Online</a>
-          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
-        </div>
-
+      <div class="cards single">
         <!-- Postpartum: private coaching -->
         <div class="card">
           <h4>Private Postpartum Coaching + Guided Hypnosis</h4>
@@ -1009,7 +875,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
       <div class="panel-cta">
         <div class="pc-text">
           <h4>Let's find the right fit</h4>
-          <p>Whether you would appreciate individual support, time to reconnect with your partner, or the connection of a small group, we would be happy to help you choose.</p>
+          <p>Whether you would appreciate individual support or time to reconnect with your partner, we would be happy to help you choose.</p>
         </div>
         <div class="pc-actions">
           <a class="btn btn-clay" href="tel:+19788861869">Call or Text 978.886.1869</a>
@@ -1097,96 +963,6 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         <a class="btn btn-clay" href="https://buy.stripe.com/bJeeVf9cI8ALdiY5FEbfO0j" target="_blank" rel="noopener">Pay Online</a>
       </div>
 
-      <div class="sub-head">
-        <h3>Small-Group Relaxation Series</h3>
-        <p>No previous experience with hypnosis is needed. Participate, relax, and share only what feels comfortable.</p>
-      </div>
-
-      <div class="cards single">
-        <!-- Wellness: monthly small-group series -->
-        <div class="card">
-          <h4>Women's Wellness Relaxation Series</h4>
-          <div class="price-row"><span class="price-pill">$325 <small>/ 3 sessions · small group</small></span></div>
-          <p class="price-note">Covers all 3 sessions, not per session.</p>
-          <div class="card-meta">Small group · 3 sessions · 1 hr each<br>Thursdays, 7:15 to 8:15pm · choose any 3 dates</div>
-          <p class="card-desc">A welcoming space for women of all ages and stages of life to pause, deeply relax, and reconnect with themselves. This series may be especially supportive for caregivers, busy professionals, mothers, empty nesters, or women navigating any other life transition, and anyone who spends much of her time caring for others, managing responsibilities, or moving from one demand to the next.</p>
-          <p class="card-desc">You do not need to be experiencing a particular challenge to participate. Across three guided sessions, you will learn and practice hypnosis, visualization, breathing, and self-hypnosis techniques designed to help calm the nervous system and create a greater sense of balance.</p>
-          <details class="sessions">
-            <summary>What the three sessions cover</summary>
-            <ol>
-              <li><span class="s-num">01</span><div><span class="s-title">Creating Space to Pause</span>Step away from outside responsibilities and begin learning how hypnosis and intentional breathing can help the mind and body settle. Experience a deeply relaxing guided hypnosis session and learn a simple practice to use at home.</div></li>
-              <li><span class="s-num">02</span><div><span class="s-title">Releasing Tension and Reconnecting With Yourself</span>Build on your relaxation practice while creating space to notice your own needs. Guided hypnosis and visualization encourage self-compassion, renewed energy, and a stronger connection with yourself.</div></li>
-              <li><span class="s-num">03</span><div><span class="s-title">Carrying Calm Into Everyday Life</span>Bring the techniques together and learn how to use self-hypnosis during busy, stressful, or emotionally demanding moments. Create a realistic relaxation practice that can continue beyond the series.</div></li>
-            </ol>
-          </details>
-          <div class="includes">
-            <div class="ilabel">This series can support women navigating</div>
-            <ul>
-              <li>Caregiving and the emotional demands of caring for others</li>
-              <li>Busy careers, leadership roles, or demanding schedules</li>
-              <li>Parenting and changing family responsibilities</li>
-              <li>Perimenopause, menopause, and other physical or emotional transitions</li>
-              <li>Empty nesting, retirement, or a changing sense of identity</li>
-              <li>Relationship changes, personal growth, or a new chapter of life</li>
-              <li>Everyday stress and the desire for more calm, rest, and balance</li>
-            </ul>
-          </div>
-          <div class="dates" data-program="wellness">
-            <p class="dates-help"><strong>Choose any 3</strong> of the available dates below. Pay online and Jacqui will be in touch to schedule your sessions.</p>
-            <div class="date-group">
-              <div class="dlabel">Thursday small group · 7:15 to 8:15pm</div>
-              <div class="date-grid" data-series="wellness-thu">
-                <span class="date-chip">Oct 8 · 15 · 22</span>
-                <span class="date-chip">Nov 5 · 12 · 19</span>
-                <span class="date-chip">Dec 3 · 10 · 17</span>
-              </div>
-            </div>
-          </div>
-          <div class="spacer"></div>
-          <a class="btn btn-clay" href="https://buy.stripe.com/28E8wRagMdV55Qw0lkbfO07" target="_blank" rel="noopener">Pay Online</a>
-          <p class="card-alt-contact">Jacqui will be in touch to schedule your sessions.<br>Questions first? <a class="under" href="#contact">Call, text, or email Jacqui</a></p>
-        </div>
-
-      </div>
-
-      <!-- Wellness: create your own private group series -->
-      <div class="consult-banner" style="margin:24px 0 0">
-        <div class="cb-main">
-          <div class="cb-tags">
-            <span class="cb-badge">Gather your friends</span>
-            <span class="cb-meta">Three private one-hour sessions · 3 to 6 participants · pricing varies by group size</span>
-          </div>
-          <h4>Create Your Own Private Relaxation Series</h4>
-          <p>Gather a group of friends and create a private three-session relaxation series designed especially for you. Your group can choose a shared focus based on what you are experiencing or what you would like more support with. Each session combines guided hypnosis, visualization, breathing, relaxation, and simple self-hypnosis techniques that you can continue using at home.</p>
-          <ul class="cb-list">
-            <li>Women's wellness and nervous system regulation</li>
-            <li>Pregnancy relaxation and connection</li>
-            <li>Preparing for labor and birth</li>
-            <li>Postpartum wellbeing</li>
-            <li>Parenting and changing family responsibilities</li>
-            <li>Caregiving and making time for yourself</li>
-            <li>Busy careers, leadership, and managing daily demands</li>
-            <li>Perimenopause or menopause</li>
-            <li>Empty nesting or other life transitions</li>
-            <li>Confidence, personal growth, rest, or reconnecting with yourself</li>
-            <li>General relaxation and stress reduction</li>
-          </ul>
-          <p class="cb-fine">No previous experience with hypnosis is needed. Dates and times are arranged with your group. Pricing depends on the size of your group.</p>
-          <p class="cb-fine">Choose your group size and pay online, and Jacqui will be in touch to plan your focus and schedule your sessions.</p>
-        </div>
-        <div class="cb-side">
-          <label class="cb-size-label" for="groupSize">Group size</label>
-          <select class="cb-select" id="groupSize">
-            <option value="https://buy.stripe.com/4gMbJ31Kg18jen27NMbfO09">3 participants</option>
-            <option value="https://buy.stripe.com/bJecN70Gc4kven2ecabfO0a">4 participants</option>
-            <option value="https://buy.stripe.com/bJedRb60w18j3IoaZYbfO0b">5 participants</option>
-            <option value="https://buy.stripe.com/dRmeVf0Gc7wHdiYaZYbfO0c">6 participants</option>
-          </select>
-          <a class="btn btn-clay" id="groupPay" href="https://buy.stripe.com/4gMbJ31Kg18jen27NMbfO09" target="_blank" rel="noopener">Pay Online</a>
-          <a class="cb-side-link" href="#contact">Questions first? Contact Jacqui</a>
-        </div>
-      </div>
-
       <div class="info-grid">
         <div class="info">
           <h4>Why Three Sessions?</h4>
@@ -1203,7 +979,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
       <div class="panel-cta">
         <div class="pc-text">
           <h4>Let's begin with you</h4>
-          <p>You do not need to have everything figured out before reaching out. We would be happy to talk about what you are looking for and how private sessions or a small group may support you.</p>
+          <p>You do not need to have everything figured out before reaching out. We would be happy to talk about what you are looking for and how private sessions may support you.</p>
         </div>
         <div class="pc-actions">
           <a class="btn btn-clay" href="tel:+19788861869">Call or Text 978.886.1869</a>
@@ -1278,7 +1054,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
   <div class="wrap reveal">
     <span class="eyebrow">Ready to Begin?</span>
     <h2>Let's find the right fit</h2>
-    <p>You can reserve and pay online right from the <a class="under" href="#offerings">offerings above</a>, or call, text, or email Jacqui and she'll help you choose the right session and get you scheduled. She'd love to hear from you.</p>
+    <p>You can pay online right from the <a class="under" href="#offerings">offerings above</a> and Jacqui will reach out to schedule your private sessions, or call, text, or email her and she'll help you choose the right fit. She'd love to hear from you.</p>
     <div style="display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center">
       <a class="btn btn-light" href="tel:+19788861869">Call or Text 978.886.1869</a>
       <a class="btn btn-light" style="background:transparent;color:var(--ink);border-color:rgb(61 58 49 / .4)" href="mailto:fertilitycollectiveinfo@gmail.com">Email Jacqui</a>
@@ -1360,7 +1136,6 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
         <a href="#pregnancy">Pregnancy &amp; Birth</a>
         <a href="#postpartum">Postpartum</a>
         <a href="#wellness">Women's Wellness</a>
-        <a href="#support">Free Support Group</a>
         <a href="#how">How It Helps</a>
         <a href="#about">About Jacqui</a>
         <a href="#contact">Contact</a>
@@ -1418,7 +1193,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
   /* ---------- offerings tabs ----------
      One button per stage (role="tab") controls the panel whose id matches its
      aria-controls. Arrow keys move between tabs. The URL hash mirrors the open
-     tab, so #postpartum (or a link to something inside a panel, like #support)
+     tab, so #postpartum (or a link to something inside a panel, like a card id)
      opens the right tab even though hidden panels can't be scrolled to natively. */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[role="tab"]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel[role="tabpanel"]'));
@@ -1463,7 +1238,7 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
     activateTab(panel.id);
     // The panel was display:none when the browser tried to jump, so scroll now.
     // A link to the tab itself lands on the tab bar; a link to something inside
-    // the panel (e.g. #support) lands on that element.
+    // the panel (e.g. a card id) lands on that element.
     var target = (panel.id === id) ? document.getElementById('offerings') : el;
     requestAnimationFrame(function(){
       target.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block:'start'});
@@ -1512,150 +1287,6 @@ footer{background:var(--sage);color:rgb(61 58 49 /.82);padding:54px 0 30px}
     }
   });
 
-  /* ---------- create-your-own series: Pay Online follows the chosen group size ---------- */
-  var groupSize = document.getElementById('groupSize'), groupPay = document.getElementById('groupPay');
-  if(groupSize && groupPay){
-    groupSize.addEventListener('change', function(){ groupPay.href = groupSize.value; });
-  }
-
-  /* ---------- live class dates from a published Google Sheet (optional) ----------
-     The HTML already contains the current dates as a fallback. If a sheet URL is
-     configured and reachable, those chips get replaced with the sheet's contents.
-
-     Sheet layout: one column per series. Row 1 is the header; each column is
-     matched to a date box on the page by its header text:
-       - a PROGRAM word:  Fertility · Pregnancy (or Birth) · Postpartum ·
-                          Wellness · Support (the free support group)
-       - optionally a DAY: Monday … Sunday (any spelling that starts with the
-                          first three letters works)
-     e.g. "Fertility - Wednesday" → the Wednesday box in the fertility card,
-          "Postpartum - Tuesday"  → a Tuesday box in the postpartum card.
-     If the page has a box for that exact program+day it is filled in. If the
-     program's card only has a placeholder box ("schedule to be announced"), the
-     first sheet column for that program claims it and the header's day/time text
-     becomes its label; further columns for the same program get a new box added
-     below. So Jacqui can launch a new series by adding a column — no HTML edit.
-     Each non-empty cell becomes one chip; commas inside a cell are shown as
-     " · " (so Jacqui types "Sep 9, 16, 23"). */
-  var SHEET_CSV_URL = (window.SHEET_CSV_URL || '').trim();
-  var HIDDEN_SERIES = window.HIDDEN_SERIES || [];
-  // Be forgiving about the Google Sheets URL form:
-  //  - gviz links (…/gviz/tq?tqx=out:csv) already request CSV — leave them alone
-  //  - a "publish to web" page link (…/pubhtml) gets converted to CSV output
-  if(SHEET_CSV_URL && /docs\.google\.com\/spreadsheets/.test(SHEET_CSV_URL) && !/\/gviz\//.test(SHEET_CSV_URL)){
-    SHEET_CSV_URL = SHEET_CSV_URL.replace('/pubhtml', '/pub');
-    if(!/[?&]output=csv/.test(SHEET_CSV_URL)){
-      SHEET_CSV_URL += (SHEET_CSV_URL.indexOf('?') > -1 ? '&' : '?') + 'output=csv';
-    }
-  }
-
-  function parseCSV(text){
-    var rows = [], row = [], field = '', i = 0, c, inQuotes = false;
-    text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    for(; i < text.length; i++){
-      c = text[i];
-      if(inQuotes){
-        if(c === '"'){ if(text[i+1] === '"'){ field += '"'; i++; } else { inQuotes = false; } }
-        else { field += c; }
-      } else if(c === '"'){ inQuotes = true; }
-      else if(c === ','){ row.push(field); field = ''; }
-      else if(c === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
-      else { field += c; }
-    }
-    row.push(field); rows.push(row);
-    return rows;
-  }
-
-  // Program words, checked in order (first match wins). "support" goes first so
-  // "Fertility Support Group" lands on the support group, not the fertility series.
-  var PROGRAMS = [
-    ['support',    /support/],
-    ['fertility',  /fertil/],
-    ['postpartum', /post\s*-?\s*partum/],
-    ['pregnancy',  /pregnan|birth/],
-    ['menopause',  /menopaus/],
-    ['wellness',   /wellness/]
-  ];
-
-  // Decide which date box a sheet column belongs to, based on its header text.
-  function seriesForHeader(header){
-    var h = (header || '').toLowerCase().trim();
-    var program = null;
-    for(var i = 0; i < PROGRAMS.length; i++){ if(PROGRAMS[i][1].test(h)){ program = PROGRAMS[i][0]; break; } }
-    if(!program) return null;
-    var day = h.match(/\b(mon|tue|wed|thu|fri|sat|sun)/);
-    // Label = whatever follows the program word, e.g. "Postpartum - Tuesday 6 to 7pm" → "Tuesday 6 to 7pm".
-    // Only used when the page doesn't already have a labelled box for this column.
-    var label = header.replace(/^[^-–:]*[-–:]\s*/, '').trim();
-    return {
-      program: program,
-      key: day ? program + '-' + day[1] : program,
-      label: (label && label !== header.trim()) ? label : ''
-    };
-  }
-
-  // Find (or create) the .date-grid a sheet column should fill.
-  function gridFor(info){
-    var grid = document.querySelector('[data-series="' + info.key + '"]');
-    if(grid) return grid;                                            // exact program+day box
-    var box = document.querySelector('.dates[data-program="' + info.program + '"]');
-    if(!box) return document.querySelector('[data-series="' + info.program + '"]'); // e.g. support-group chips
-    // Prefer an unfilled placeholder box in this program's card; otherwise add a new box.
-    var tba = box.querySelector('.date-chip.tba');
-    var lab;
-    if(tba){
-      grid = tba.parentNode;
-      lab = grid.parentNode.querySelector('.dlabel');
-      // keep the page's own label unless the header supplies day/time text
-      if(lab && (info.label || lab.classList.contains('tba'))){ lab.textContent = info.label || 'Small group'; lab.classList.remove('tba'); }
-    } else {
-      var group = document.createElement('div');
-      group.className = 'date-group';
-      group.innerHTML = '<div class="dlabel"></div><div class="date-grid"></div>';
-      box.appendChild(group);
-      grid = group.querySelector('.date-grid');
-      group.querySelector('.dlabel').textContent = info.label || 'Small group';
-    }
-    grid.setAttribute('data-series', info.key);                       // claim it for this column
-    return grid;
-  }
-
-  function renderChips(grid, chips){
-    if(!grid || !chips.length) return; // keep HTML fallback if nothing usable
-    grid.innerHTML = '';
-    chips.forEach(function(txt){
-      var span = document.createElement('span');
-      span.className = 'date-chip';
-      // commas → " · " so Jacqui can just type "Sep 9, 16, 23" in the sheet.
-      // textContent (not innerHTML) — no HTML injection from the sheet.
-      span.textContent = txt.replace(/\s*,\s*/g, ' · ');
-      grid.appendChild(span);
-    });
-  }
-
-  if(SHEET_CSV_URL){
-    fetch(SHEET_CSV_URL, {cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw new Error('sheet ' + r.status); return r.text(); })
-      .then(function(csv){
-        var rows = parseCSV(csv);
-        if(rows.length < 2) return;     // header only / empty → keep fallback
-        // Map each column to a series using its header, then collect each column's
-        // non-empty cells in order.
-        var cols = rows[0].map(seriesForHeader);
-        var buckets = [];               // one {info, chips} per recognised column
-        cols.forEach(function(info, idx){
-          if(!info || HIDDEN_SERIES.indexOf(info.key) > -1) return;
-          var chips = [];
-          rows.slice(1).forEach(function(r){
-            var val = (r[idx] || '').trim();
-            if(val) chips.push(val);
-          });
-          if(chips.length) buckets.push({info: info, chips: chips});
-        });
-        buckets.forEach(function(b){ renderChips(gridFor(b.info), b.chips); });
-      })
-      .catch(function(){ /* unreachable/misconfigured → silently keep the baked-in dates */ });
-  }
 })();
 </script>
 </body>
